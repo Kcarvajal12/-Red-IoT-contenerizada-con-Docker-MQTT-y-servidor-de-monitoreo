@@ -1,0 +1,43 @@
+services:
+
+  iot-server:
+    build:
+      context: ./server
+    container_name: iot-server
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    ports:
+      - "1883:1883"
+    networks:
+      - iot-network
+
+  iot-temperatura:
+    build:
+      context: ./sensor_temperatura
+    container_name: iot-temperatura
+    depends_on:
+      - iot-server
+    networks:
+      - iot-network
+
+  iot-humedad:
+    build:
+      context: ./sensor_humedad
+    container_name: iot-humedad
+    depends_on:
+      - iot-server
+    networks:
+      - iot-network
+
+  iot-sensor3:
+    build:
+      context: ./sensor_3
+    container_name: iot-sensor3
+    depends_on:
+      - iot-server
+    networks:
+      - iot-network
+
+networks:
+  iot-network:
+    driver: bridge
